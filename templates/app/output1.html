@@ -1,0 +1,96 @@
+<!-- app/templates/app/output1.html -->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Soil Health Prediction Result</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Bootstrap CDN (optional) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body { background: #f7fafc; }
+    .card { max-width: 720px; margin: 48px auto; border-radius: 12px; box-shadow: 0 6px 24px rgba(20,20,30,0.06); }
+    .badge-lg { font-size: 1rem; padding: .6rem .9rem; border-radius: .5rem; }
+    .back-link { text-decoration: none; }
+    .result-value { font-weight: 700; font-size: 2.2rem; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card p-4">
+      <div class="d-flex justify-content-between align-items-start mb-3">
+        <div>
+          <h4 class="mb-1">Soil Health Prediction</h4>
+          <p class="mb-0 text-muted">Model output and recommended action based on the values you submitted.</p>
+        </div>
+        <div>
+          <a href="{% url 'Deploy_8' %}" class="btn btn-outline-secondary btn-sm">New Prediction</a>
+        </div>
+      </div>
+
+      <div class="row g-3">
+        <div class="col-12 col-md-6">
+          <div class="p-3 bg-white rounded">
+            <div class="d-flex align-items-center mb-2">
+              <span class="me-3 badge bg-secondary badge-lg">Model Output</span>
+              <div class="result-value ms-auto">
+                {{ prediction_text }}
+              </div>
+            </div>
+            <div class="text-muted">Numeric classes: <strong>0, 1, 2, 3</strong></div>
+          </div>
+        </div>
+
+        <div class="col-12 col-md-6">
+          <div class="p-3 bg-white rounded">
+            <h6 class="mb-2">Interpreted Result</h6>
+
+            {% if prediction_text == 0 %}
+              <span class="badge bg-danger badge-lg">0 — Poor</span>
+              <p class="mt-2 mb-0">Soil health is assessed as <strong>Poor</strong>. Recommended actions:</p>
+              <ul>
+                <li>Increase organic additions (compost/vermicompost)</li>
+                <li>Apply balanced fertilizer based on soil test</li>
+                <li>Reduce salinity / address EC if elevated</li>
+              </ul>
+
+            {% elif prediction_text == 1  %}
+              <span class="badge bg-warning text-dark badge-lg">1 — Moderate</span>
+              <p class="mt-2 mb-0">Soil health is <strong>Moderate</strong>. Recommended actions:</p>
+              <ul>
+                <li>Maintain organic carbon with periodic biochar/compost</li>
+                <li>Correct pH if necessary</li>
+                <li>Monitor moisture and bulk density</li>
+              </ul>
+
+            {% elif prediction_text == 2 %}
+              <span class="badge bg-success badge-lg">2 — Good</span>
+              <p class="mt-2 mb-0">Soil health is <strong>Good</strong>. Recommended actions:</p>
+              <ul>
+                <li>Keep current management practices</li>
+                <li>Routine soil testing every season</li>
+                <li>Use targeted fertilizer applications</li>
+              </ul>
+
+            {% elif prediction_text == 3  %}
+              <span class="badge bg-primary badge-lg">3 — Excellent</span>
+              <p class="mt-2 mb-0">Soil health is <strong>Excellent</strong>. Recommended actions:</p>
+              <ul>
+                <li>Maintain organic matter and crop rotations</li>
+                <li>Minimize soil compaction</li>
+                <li>Continue monitoring and sustain good practices</li>
+              </ul>
+
+            {% else %}
+              <span class="badge bg-secondary badge-lg">Unknown</span>
+              <p class="mt-2 mb-0">The model returned an unexpected value. Raw output shown above.</p>
+            {% endif %}
+          </div>
+        </div>
+
+      
+
+  <!-- Bootstrap JS (optional) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,315 @@
+
+
+ <!doctype html>
+ <html lang="en">
+    
+ <head>
+       <meta charset="utf-8">
+       <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+       <meta name="description" content="">
+       <meta name="author" content="">
+       <link rel="icon" href="images/favicon.png">
+       <title>Agriculture</title>
+       <!-- CSS FILES START -->
+       <link href="/static/css/custom.css" rel="stylesheet">
+       <link href="/static/css/color.css" rel="stylesheet">
+       <link href="/static/css/responsive.css" rel="stylesheet">
+       <link href="/static/css/owl.carousel.min.css" rel="stylesheet">
+       <link href="/static/css/bootstrap.min.css" rel="stylesheet">
+       <link href="/static/css/prettyPhoto.css" rel="stylesheet">
+       <link href="/static/css/all.min.css" rel="stylesheet">
+       <!-- CSS FILES End -->
+    </head>
+    <body>
+       <div class="wrapper home2">
+          <!--Header Start-->
+          <header class="header-style-2">
+             <nav class="navbar navbar-expand-lg">
+                <a class="navbar-brand" href="/" style="color: wheat;"><img src="" alt="" >Welcome {{ user.username|default:'guest'}}</a>
+                <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation"> <i class="fas fa-bars"></i> </button>
+                {% if user.is_authenticated %}
+                <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                   <ul class="navbar-nav mr-auto">
+                    
+                      <li class="nav-item"> <a class="nav-link" href="{% url 'Metrics_report' %}">Matrix_report</a> </li>
+                  
+
+                     </li>
+                      <li class="nav-item dropdown">
+                         <a class="nav-link dropdown-toggle" href=""  role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"> Model </a>
+                         <ul class="dropdown-menu" >
+                            <li><a href="{% url 'Deploy_8' %}">Soil_Model</a></li>
+                            <li><a href="{% url 'Deploy_10' %}">Fertilizer Model</a></li>
+                         </ul>
+                      </li>
+                    
+                      <li class="nav-item"> <a class="nav-link" href="{% url 'users-profile' %}">Profile</a> </li>
+
+                      <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="index-2.html"  role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"> Database </a>
+                        <ul class="dropdown-menu" >
+                           <li><a href="{% url 'Crop' %}">Soil_DB </a></li>
+            
+                           <li><a href="{% url 'weather_db' %}">Fertilizer_DB</a></li>
+                           <li><a href="{% url 'profile_list' %}">profile_DB</a></li>
+                        </ul>
+                     </li>
+                     <li class="nav-item"> <a class="nav-link" href="{% url 'map_page' %}">map</a> </li>
+                      <li class="nav-item"> <a class="nav-link" href="{% url 'logout_view' %}">Logout</a> </li>
+
+                     
+                         
+                      </li>
+                   </ul>
+                   {% endif %}
+
+                   <ul class="topnav-right">
+                      <li> <a class="mdonate" href="donation.html"><span>Make a Donation</span></a> </li>
+                      <li> <a class="search-icon" href="#search"> <i class="fas fa-search"></i> </a> </li>
+                      <li class="dropdown">
+                         <a class="cart-icon" href="#" role="button" id="cartdropdown" data-toggle="dropdown"> <i class="fas fa-shopping-cart"></i></a>
+                         <div class="dropdown-menu cart-box" aria-labelledby="cartdropdown">
+                            Recently added item(s)
+                            <ul class="list">
+                               <li class="item">
+                                  <a href="#" class="preview-image"><img class="preview" src="/static/images/pro.jpg" alt=""></a>
+                                  <div class="description"> <a href="#">Sample Course</a> <strong class="price">1 x $44.95</strong> </div>
+                               </li>
+                               <li class="item">
+                                  <a href="#" class="preview-image"><img class="preview" src="/static/images/pro.jpg" alt=""></a>
+                                  <div class="description"> <a href="#">Sample Course</a> <strong class="price">1 x $44.95</strong> </div>
+                               </li>
+                            </ul>
+                            <div class="total">Total: <strong>$44.95</strong></div>
+                            <div class="view-link"><a href="#">Proceed to Checkout</a> <a href="#">View cart </a></div>
+                         </div>
+                      </li>
+                      <li class="login-reg"> <a href="my-account.html">Login</a> | <a href="my-account.html">Signup</a> </li>
+                   </ul>
+                </div>
+             </nav>
+          </header>
+          <div id="search">
+             <button type="button" class="close">×</button>
+             <form class="search-overlay-form">
+                <input type="search" value="" placeholder="type keyword(s) here" />
+                <button type="submit" class="btn btn-primary"><i class="fas fa-search"></i></button>
+             </form>
+          </div>
+          <!--Header End--> 
+          <!--Slider Start-->
+          {% if user.is_authenticated %}
+          <section id="home-slider" class="owl-carousel owl-theme wf100">
+             <div class="item">
+                <div class="slider-caption h2slider">
+                   <div class="container">
+                    <strong>ML<span> based </span></strong>
+                    <h1>Soil Prediction</h1>
+                    <p>Accurate soil prediction using AI and machine learning </p>
+                    
+                      <a href="{% url 'Deploy_8' %}" class="active">Model</a>  <a href="{% url 'Crop' %}">Soil DB</a>
+                       
+                   </div>
+                </div>
+                <img src="/static/images/h2-slide1.jpg" alt=""> 
+             </div>
+           
+          </section>
+          {% else %}
+          <section id="home-slider" class="owl-carousel owl-theme wf100">
+            <div class="item">
+               <div class="slider-caption h2slider">
+                  <div class="container">
+                     <strong>Welcome<span> to</span></strong>
+                     <h1> User</h1>
+                     <p>If you are a new user, please register. Otherwise, log in here.</p>
+                     <a href="{% url 'login' %}" class="active">Login</a> <a href="{% url 'users-register' %}">Register</a> 
+                  </div>
+               </div>
+               <img src="https://www.agrivi.com/wp-content/uploads/2014/10/wepik-photo-mode-2022722-16315.jpeg" alt=""> 
+            </div>
+          </section>
+          {% endif %}
+          <!--Slider End--> 
+          <!--Service Area Start-->
+          {% if user.is_authenticated %}
+        
+          <!--About Section Start-->
+          <section class="home2-about wf100 p100 gallery">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-5">
+                        <div class="video-img">
+                            <a href="http://vimeo.com/43338103&amp;width=700" data-rel="prettyPhoto" title="Agriculture Technology">
+                                <i class="fas fa-play"></i>
+                            </a> 
+                            <img src="https://t4.ftcdn.net/jpg/02/45/32/89/240_F_245328917_pMw0KFa54w1zMD1DToJDUGBX2Exs1jZP.jpg" alt="Smart Agriculture">
+                        </div>
+                    </div>
+                    <div class="col-md-7">
+                        <div class="h2-about-txt">
+                            <h3>About AgriPredict</h3>
+                            <h2>Revolutionizing Farming with AI-based Soil Prediction</h2>
+                            <p> Modern agriculture is transforming with AI-driven soil prediction, real-time leaf disease detection, and fertilize-based yield forecasting. By integrating smart technology, farmers can make data-driven decisions, reduce soil losses, and maximize productivity. </p>
+                            <ul>
+                                <li><strong>Soil Prediction:</strong> AI models analyze soil, climate, and historical data to recommend the best crops.</li>
+                                <li><strong>Soil Prediction:</strong> Accurate climate predictions help farmers plan for optimal growth.</li>
+                                <li><strong>Weather Prediction:</strong> Machine learning algorithms estimate Soil production based on various environmental factors.</li>
+                            </ul>
+                            <a class="aboutus" href="#">Learn More</a> 
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+          <!--About Section End--> 
+          <!--Urgent Causes Start-->
+      <!--Urgent Causes End--> 
+          <!--Current Projects Start-->
+          
+                              
+          <!--Current Projects End--> 
+          <!--News & Articles Start-->
+          <section class="h2-news wf100 p80">
+   <div class="container">
+      <div class="row">
+         <div class="col-md-6">
+            <div class="section-title-2">
+               <h5>Read Our Latest</h5>
+               <h2>Agriculture</h2>
+            </div>
+         </div>
+         <div class="col-md-6"> <a href="#" class="view-more">View More News</a> </div>
+      </div>
+      <div class="row">
+         <div class="col-md-6">
+            <div class="blog-post-large">
+               <div class="post-thumb"> <a href="#"><i class="fas fa-link"></i></a> <img src="static/images/h2news1.jpg" alt=""></div>
+               <div class="post-txt">
+                  <ul class="post-meta">
+                     <li><i class="fas fa-calendar-alt"></i> 17 February, 2025</li>
+                     <li><i class="fas fa-comments"></i> 45 Comments</li>
+                  </ul>
+                  <h5><a href="#">The Benefits of Sustainable Farming</a></h5>
+                  <p>Sustainable farming enhances soil health, boosts crop yield, and supports biodiversity.</p>
+               </div>
+            </div>
+         </div>
+         <div class="col-md-6">
+            <!--Blog Small Post Start-->
+            <div class="blog-small-post">
+               <div class="post-thumb"> <a href="#"><i class="fas fa-link"></i></a> <img src="/static/images/ocp5.jpg" alt=""> </div>
+               <div class="post-txt">
+                  <span class="pdate"> <i class="fas fa-calendar-alt"></i> 17 February, 2025</span>
+                  <h5><a href="#">Advantages of Agriculture</a></h5>
+                  <p>It provides food security, employment, and supports the economy.</p>
+                  <a href="#" class="rm">Read More</a> 
+               </div>
+            </div>
+            <!--Blog Small Post End--> 
+            <!--Blog Small Post Start-->
+            <div class="blog-small-post">
+               <div class="post-thumb"> <a href="#"><i class="fas fa-link"></i></a> <img src="/static/images/reg-5.jpg" alt=""> </div>
+               <div class="post-txt">
+                  <span class="pdate"> <i class="fas fa-calendar-alt"></i> 17 February, 2025</span>
+                  <h5><a href="#">Agriculture & Environment</a></h5>
+                  <p>Practicing eco-friendly farming reduces carbon footprint and conserves natural resources.</p>
+                  <a href="#" class="rm">Read More</a> 
+               </div>
+            </div>
+            <!--Blog Small Post End--> 
+         </div>
+      </div>
+   </div>
+</section>
+
+          <!--News & Articles End--> 
+          
+          <!--Why Ecova + Facts End--> 
+          <!--Online Products Start-->
+          <!-- <section class="online-shop wf100 p80">
+             <div class="container">
+                <div class="row">
+                   <div class="col-md-12">
+                      <div class="section-title-2 text-center">
+                         <h5>Read Our Latest</h5>
+                         <h2>News &amp; Articles</h2>
+                      </div>
+                   </div>
+                </div>
+                <div class="row">
+                   <div class="col-md-3 col-sm-6">
+                      <div class="product-box">
+                         <div class="pro-thumb"> <a href="#">Add To Cart</a> <img src="/static/images/pro1.jpg" alt=""></div>
+                         <div class="pro-txt">
+                            <h6><a href="#">Happy Ninja Shirt</a></h6>
+                            <p class="pro-price"><del>$25.00</del> $19.00</p>
+                         </div>
+                      </div>
+                   </div>
+                   <div class="col-md-3 col-sm-6">
+                      <div class="product-box">
+                         <div class="pro-thumb"> <a href="#">Add To Cart</a> <img src="/static/images/pro2.jpg" alt=""></div>
+                         <div class="pro-txt">
+                            <h6><a href="#">Woo corlor shirt</a></h6>
+                            <p class="pro-price"><del>$25.00</del> $19.00</p>
+                         </div>
+                      </div>
+                   </div>
+                   <div class="col-md-3 col-sm-6">
+                      <div class="product-box">
+                         <div class="pro-thumb"> <a href="#">Add To Cart</a> <img src="/static/images/pro3.jpg" alt=""></div>
+                         <div class="pro-txt">
+                            <h6><a href="#">Premium Quality</a></h6>
+                            <p class="pro-price"><del>$25.00</del> $19.00</p>
+                         </div>
+                      </div>
+                   </div>
+                   <div class="col-md-3 col-sm-6">
+                      <div class="product-box">
+                         <div class="pro-thumb"> <a href="#">Add To Cart</a> <img src="/static/images/pro4.jpg" alt=""></div>
+                         <div class="pro-txt">
+                            <h6><a href="#">Ninja Silhouette</a></h6>
+                            <p class="pro-price"><del>$25.00</del> $19.00</p>
+                         </div>
+                      </div>
+                   </div>
+                </div>
+             </div>
+          </section> 
+          Online Products End--> 
+          <!--InstaGram Start
+          <div class="instagram">
+             <ul>
+                <li> <a href="#"> <i class="fas fa-search"></i> </a> <img src="/static/images/insta1.jpg" alt=""> </li>
+                <li> <a href="#"> <i class="fas fa-search"></i> </a> <img src="/static/images/insta2.jpg" alt=""> </li>
+                <li> <a href="#"> <i class="fas fa-search"></i> </a> <img src="/static/images/insta3.jpg" alt=""> </li>
+                <li> <a href="#"> <i class="fas fa-search"></i> </a> <img src="/static/images/insta4.jpg" alt=""> </li>
+                <li> <a href="#"> <i class="fas fa-search"></i> </a> <img src="/static/images/insta5.jpg" alt=""> </li>
+                <li> <a href="#"> <i class="fas fa-search"></i> </a> <img src="/static/images/insta6.jpg" alt=""> </li>
+                <li> <a href="#"> <i class="fas fa-search"></i> </a> <img src="/static/images/insta7.jpg" alt=""> </li>
+             </ul>
+          </div>
+          Footer Start-->
+          {% endif %}
+          <!--Footer End--> 
+       </div>
+       <!--   JS Files Start  --> 
+       <script src="/static/js/jquery-3.3.1.min.js"></script> 
+       <script src="/static/js/jquery-migrate-1.4.1.min.js"></script> 
+       <script src="/static/js/popper.min.js"></script> 
+       <script src="/static/js/bootstrap.min.js"></script> 
+       <script src="/static/js/owl.carousel.min.js"></script> 
+       <script src="/static/js/jquery.prettyPhoto.js"></script> 
+       <script src="/static/js/isotope.min.js"></script> 
+       <script src="/static/js/custom.js"></script>
+    </body>
+
+ 
+ </html>
+ 
+
+ 
+   
+    

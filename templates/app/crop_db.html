@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Soil Prediction Results</title>
+    <style>
+        .table {
+            width: 100%;
+            margin: 30px 0;
+            border-collapse: collapse;
+            font-family: 'Arial', sans-serif;
+        }
+        .table th {
+            background-color: #4CAF50;
+            color: white;
+            text-align: center;
+            padding: 12px 15px;
+            font-size: 16px;
+        }
+        .table td {
+            text-align: center;
+            padding: 12px 15px;
+            border-bottom: 1px solid #ddd;
+        }
+        .table tr:hover {
+            background-color: #f1f1f1;
+        }
+        .table tr:nth-child(odd) td {
+            background-color: #f2f2f2;
+        }
+        .table-bordered th, .table-bordered td {
+            border: 1px solid #ddd;
+        }
+        .table td:last-child {
+            font-weight: bold;
+            color: #c0392b; /* Red label */
+        }
+    </style>
+</head>
+<body>
+
+<h2 style="text-align:center;">Soil Health Prediction Records</h2>
+
+<table class="table table-bordered table-striped table-hover">
+    <thead>
+        <tr>
+            <th>Soil pH</th>
+            <th>Soil Organic Carbon</th>
+            <th>Cation Exchange Capacity</th>
+            <th>Electrical Conductivity</th>
+            <th>Soil Bulk Density</th>
+            <th>Soil Moisture Content</th>
+            <th>Biochar Application Rate</th>
+            <th>Biochar Feedstock Type</th>
+            <th>Fertilizer Name</th>
+            <th>Temperature</th>
+            <th>Humidity</th>
+            <th>Soil Health Improvement (Label)</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for record in data %}
+        <tr>
+            <td>{{ record.Soil_pH }}</td>
+            <td>{{ record.Soil_Organic_Carbon }}</td>
+            <td>{{ record.Cation_Exchange_Capacity }}</td>
+            <td>{{ record.Electrical_Conductivity }}</td>
+            <td>{{ record.Soil_Bulk_Density }}</td>
+            <td>{{ record.Soil_Moisture_Content }}</td>
+            <td>{{ record.Biochar_Application_Rate }}</td>
+            <td>{{ record.Biochar_Feedstock_Type }}</td>
+            <td>{{ record.Fertilizer_Name }}</td>
+            <td>{{ record.Temperature }}</td>
+            <td>{{ record.Humidity }}</td>
+            <td>{{ record.Soil_Health_Improvement }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+</body>
+</html>

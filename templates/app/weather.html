@@ -1,0 +1,275 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>model</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.min.js"></script>
+    <script
+      src="https://kit.fontawesome.com/64d58efce2.js"
+      crossorigin="anonymous"
+    ></script>
+  <title>Document</title>
+</head>
+<style>
+  @import url('https://fonts.googleapis.com/css?family=Roboto:400,500,700,900&display=swap');
+
+  body {
+    background-image: url(https://as2.ftcdn.net/jpg/00/51/46/29/1000_F_51462997_QX2rADC0MxWzvhLblnX9qGYIYHuwiiYy.jpg);
+    background-position: center;
+	  background-repeat: no-repeat;
+    background-size: cover;
+  }
+  
+  a {
+    font-size: 15px;
+  }
+  
+  .container {
+    max-width: 1230px;
+    width: 100%;
+  }
+  
+  h1 {
+    font-weight: 700;
+    font-size: 45px;
+    font-family: 'Roboto', sans-serif;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3); /* Adding a subtle text shadow */
+  }
+  
+  .header {
+    margin-bottom: 80px;
+    /* Adding a box-shadow for a 3D effect */
+    box-shadow: 0px 0px 20px rgba(0, 0, 0, 0.1);
+  }
+
+.form-wrap {
+  background-image: url(https://as2.ftcdn.net/jpg/00/51/46/29/1000_F_51462997_QX2rADC0MxWzvhLblnX9qGYIYHuwiiYy.jpg);
+  width: 100%;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  max-width: 850px;
+  padding: 50px;
+  margin: 0 auto;
+  position: relative;
+  border-radius: 15px;
+  box-shadow: 0px 10px 20px rgb(0, 0, 0);
+  color: rgb(255, 255, 255);
+}
+
+.form-wrap:before {
+  content: "";
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  right: 10px;
+  bottom: 10px;
+  background: linear-gradient(145deg, #002f94, #002f94);
+  border-radius: 15px;
+  z-index: -1;
+  box-shadow: 0px 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+.form-group {
+  margin-bottom: 25px;
+}
+
+.form-control {
+  height: 50px;
+  background: #ecf0f4;
+  border: 1px solid #d1d9e6;
+  border-radius: 8px;
+  padding: 0 15px;
+  font-size: 16px;
+  transition: all 0.3s ease-in-out;
+}
+
+.form-control:focus {
+  border-color: #002f94;
+  box-shadow: 0px 0px 10px rgba(0, 47, 148, 0.3);
+}
+
+textarea.form-control {
+  height: 160px;
+  padding-top: 15px;
+  resize: none;
+}
+
+.btn {
+  display: inline-block;
+  padding: 10px 20px;
+  background-color: #3498db;
+  color: white;
+  border-radius: 5px;
+  text-decoration: none;
+  text-transform: uppercase;
+  font-weight: bold;
+  transition: transform 0.3s ease;
+  perspective: 1000px; /* Setting perspective for 3D effect */
+
+}
+
+.btn-primary {
+  color: #ffffff;
+  background-color: #002f94;
+  border: none;
+}
+
+.btn-primary:hover {
+  color: #002f94;
+  background-color: #ffffff;
+  border: 1px solid #002f94;
+  box-shadow: 0px 0px 10px rgba(0, 47, 148, 0.3);
+}
+
+</style>
+<body>
+  
+  <div class="container">
+    <header class="header">
+      <h1 id="title" class="text-center" style="color: white;">Inputs Model Form</h1>
+      <p id="description" class="text-center">
+        
+      </p>
+    </header>
+    <div class="form-wrap">	
+      <form method="post" id="survey-form" action="{% url 'Deploy_10' %}">
+        {% csrf_token %}
+
+        <div class="row">
+        <div class="col-md-6">
+          <div class="form-group">
+            <label>Soil_color</label>
+            <select id="dropdown" type="text" name="Soil_color" class="form-control" required>
+              <option disabled selected value>Select soil_color</option>
+              <option value="0">Black</option>
+              <option value="5">Red</option>
+              <option value="3">Medium Brown</option>
+              <option value="1">Dark Brown</option>
+              <option value="4">Red</option>
+              <option value="2">Light Brown</option>
+              <option value="6">Reddish Brown</option>
+              
+            </select>
+          </div>
+        </div>
+      
+        
+          <div class="col-md-6">
+            <div class="form-group">
+              <label id="name-label" for="name">Nitrogen</label>
+              <input type="number" step="0.000001" name="Nitrogen"  id="name" placeholder="Enter your Nitrogen" class="form-control" required>
+            </div>
+          </div>
+          
+        </div>
+        
+        <div class="row">
+          
+          
+          <div class="col-md-6">
+            <div class="form-group">
+              <label id="number-label" for="number">Phosphorus<small></small></label>
+              <input type="number" step="0.000001" name="Phosphorus" id="number"  class="form-control" placeholder="Enter your Phosphorus " >
+            </div>
+          </div>
+          
+        
+          <div class="col-md-6">
+            <div class="form-group">
+              <label id="number-label" for="number">Potassium <small></small></label>
+              <input type="number" step="0.000001" name="Potassium" id="number" class="form-control" placeholder="Enter your Potassium" >
+            </div>
+          </div>
+        </div>
+          <div class="row">
+            <div class="col-md-6">
+              <div class="form-group">
+                <label id="number-label" for="number">pH<small></small></label>
+                <input type="number" step="0.000001" name="pH" id="number" class="form-control" placeholder="Enter your pH" >
+              </div>
+            </div>
+            <div class="row">
+              <div class="col-md-6">
+                <div class="form-group">
+                  <label id="number-label" for="number">Rainfall<small></small></label>
+                  <input type="number" step="0.000001" name="Rainfall" id="number" class="form-control" placeholder="Enter your Rainfall" >
+                </div>
+              </div>
+            
+              <div class="row">
+                <div class="col-md-6">
+                  <div class="form-group">
+                    <label id="number-label" for="number">Temperature<small></small></label>
+                    <input type="number" step="0.000001" name="Temperature" id="number" class="form-control" placeholder="Enter your Temperature" >
+                  </div>
+                </div>
+             
+           
+              
+          
+          <div class="col-md-6">
+            <div class="form-group">
+              <label>Crop</label>
+              <select id="dropdown" type="text" name="Crop" class="form-control" required>
+                <option disabled selected value>Select Crop</option>
+                <option value="11">Sugarcane</option>
+                <option value="5">Jowar</option>
+                <option value="0">Cotton</option>
+                <option value="9">Rice</option>
+                <option value="15">Wheat</option>
+                <option value="4">Groundnut</option>
+                <option value="6">Maize</option>
+                <option value="12">Tur</option>
+                <option value="14">Urad</option>
+                <option value="8">Moong</option>
+                <option value="2">Gram</option>
+                <option value="7">Masoor</option>
+                <option value="10">Soybean</option>
+                <option value="1">Ginger</option>
+                <option value="13">Turmeric</option>
+                <option value="3">Grapes</option>
+               
+              
+                
+              </select>
+            </div>
+          </div>
+        </div>
+        
+       
+          
+          
+        
+        
+        
+        
+        <div class="row">
+          <div class="col-md-4">
+            <button type="submit" id="submit" class="btn btn-primary btn-block">Submit</button><br>
+            
+          </div>
+        </div><br>
+        <div class="row">
+          <div class="col-md-4">
+            
+            <button  id="submit" class="btn btn-primary btn-block"><a href="/">Home</a></button>
+          </div>
+        </div>
+  
+      </form>
+    </div>	
+  </div>
+</body>
+
+</html>
+
+
+
